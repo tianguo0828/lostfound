@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">我的记录</h2>
+<form class="filters" method="get" action="{{ url_for('my_records') }}">
+  <input type="text" name="student_no" value="{{ student_no }}" placeholder="输入学号查看">
+  <button type="submit">查询</button>
+</form>
+
+{% if student_no %}
+<h4>我发布的（{{ items|length }} 条）</h4>
+<div class="list">
+  {% for it in items %}
+  <a class="card" href="{{ url_for('detail', item_id=it.id) }}">
+    <span class="tag {{ it.kind }}">{{ '寻物' if it.kind == 'lost' else '招领' }}</span>
+    <h3>{{ it.title }}</h3>
+    <p class="meta">{{ it.created_at }} · {{ '已认领' if it.status == 0 else '在架' }}</p>
+  </a>
+  {% else %}
+  <p class="empty">没有发布记录。</p>
+  {% endfor %}
+</div>
+
+<h4>站内消息（{{ msgs|length }} 条）</h4>
+<ul class="msgs">
+  {% for m in msgs %}
+  <li>{{ m.content }}<em>{{ m.created_at }}</em></li>
+  {% else %}
+  <li class="empty">暂无消息。</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

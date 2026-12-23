@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">后台管理</h2>
+
+<div class="stats">
+  <div class="stat"><b>{{ stats.items }}</b><span>信息总数</span></div>
+  <div class="stat"><b>{{ stats.today }}</b><span>今日发布</span></div>
+  <div class="stat"><b>{{ stats.match }}</b><span>匹配记录</span></div>
+  <div class="stat"><b>{{ stats.ok }}</b><span>成功认领</span></div>
+</div>
+
+<h4>待核验认领</h4>
+<table class="grid">
+  <tr><th>编号</th><th>物品</th><th>申请人</th><th>提供的特征</th><th>时间</th><th>操作</th></tr>
+  {% for c in claims %}
+  <tr>
+    <td>{{ c.id }}</td>
+    <td>{{ c.title }}</td>
+    <td>{{ c.applicant }}</td>
+    <td>{{ c.feature }}</td>
+    <td>{{ c.created_at }}</td>
+    <td>
+      <a class="btn-ok" href="{{ url_for('handle_claim', claim_id=c.id, action='pass') }}">通过</a>
+      <a class="btn-no" href="{{ url_for('handle_claim', claim_id=c.id, action='reject') }}">驳回</a>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6" class="empty">没有待核验的申请。</td></tr>
+  {% endfor %}
+</table>
+
+<p class="tools"><a class="btn-no" href="{{ url_for('clean_expired') }}">清理 60 天前的过期记录</a></p>
+{% endblock %}

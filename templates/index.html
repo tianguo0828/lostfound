@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero">
+  <h1>丢了别急，捡到别忘</h1>
+  <p>用一句话描述物品，系统自动整理关键信息并匹配合适的记录。</p>
+</div>
+
+<form class="filters" method="get" action="{{ url_for('index') }}">
+  <select name="cat">
+    <option value="">全部类别</option>
+    {% for c in categories %}
+    <option value="{{ c }}" {% if c == cat %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <select name="kind">
+    <option value="">全部类型</option>
+    <option value="lost" {% if kind == 'lost' %}selected{% endif %}>寻物启事</option>
+    <option value="found" {% if kind == 'found' %}selected{% endif %}>招领信息</option>
+  </select>
+  <input type="text" name="kw" value="{{ kw }}" placeholder="搜索关键词，如 白色 充电宝">
+  <select name="order">
+    <option value="time" {% if order == 'time' %}selected{% endif %}>按时间</option>
+    <option value="score" {% if order == 'score' %}selected{% endif %}>按匹配度</option>
+  </select>
+  <button type="submit">筛选</button>
+</form>
+
+<div class="list">
+  {% for it in items %}
+  <a class="card" href="{{ url_for('detail', item_id=it.id) }}">
+    <span class="tag {{ it.kind }}">{{ '寻物' if it.kind == 'lost' else '招领' }}</span>
+    <span class="tag cat">{{ it.category }}</span>
+    <h3>{{ it.title }}</h3>
+    <p class="meta">{{ it.place or '地点未知' }} · {{ it.created_at|short_time }}</p>
+    <p class="desc">{{ it.raw_text[:60] }}{% if it.raw_text|length > 60 %}…{% endif %}</p>
+    {% if it.best_score and it.best_score > 0 %}
+    <p class="score">可能匹配度 {{ (it.best_score * 100)|round|int }}%</p>
+    {% endif %}
+  </a>
+  {% else %}
+  <p class="empty">还没有记录，点右上角“发布信息”试试。</p>
+  {% endfor %}
+</div>
+{% endblock %}

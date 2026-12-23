@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾遗小站 · 校园失物招领</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="{{ url_for('index') }}">拾遗小站</a>
+    <nav>
+      <a href="{{ url_for('index') }}">失物招领</a>
+      <a href="{{ url_for('publish') }}">发布信息</a>
+      <a href="{{ url_for('my_records') }}">我的记录</a>
+      <a href="{{ url_for('admin') }}">后台</a>
+    </nav>
+  </div>
+</header>
+
+{% with msgs = get_flashed_messages() %}
+  {% if msgs %}
+  <div class="wrap"><div class="flash">{% for m in msgs %}{{ m }}{% endfor %}</div></div>
+  {% endif %}
+{% endwith %}
+
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="foot"><div class="wrap">陇东学院 数学与信息工程学院 · 人工智能导论课程设计</div></footer>
+</body>
+</html>

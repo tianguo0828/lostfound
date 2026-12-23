@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">发布信息</h2>
+<form class="form" method="post" action="{{ url_for('publish') }}">
+  <label>信息类型
+    <select name="kind">
+      <option value="lost">寻物启事（我丢了东西）</option>
+      <option value="found">招领信息（我捡到东西）</option>
+    </select>
+  </label>
+  <label>标题
+    <input type="text" name="title" maxlength="30" placeholder="一句话概括，如：白色充电宝" required>
+  </label>
+  <label>详细描述
+    <textarea name="desc" rows="5" maxlength="500"
+      placeholder="写清颜色、品牌、地点、时间，越具体越容易匹配。例如：昨天下午在图书馆三楼丢了一个白色的华为充电宝，上面贴着蓝色贴纸" required></textarea>
+  </label>
+  <label>大致地点
+    <input type="text" name="place" placeholder="选填，如：图书馆">
+  </label>
+  <label>联系方式
+    <input type="text" name="contact" placeholder="选填，微信或手机号">
+  </label>
+  <label>学号（用于身份标识）
+    <input type="text" name="student_no" maxlength="10" placeholder="10 位学号" required>
+  </label>
+  <p class="hint">提交后系统会自动抽取类别、颜色、品牌、时间等字段，并检索可能匹配的记录。</p>
+  <button type="submit" class="primary">提交并智能匹配</button>
+</form>
+{% endblock %}

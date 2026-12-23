@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← 返回列表</a>
+
+<div class="detail">
+  <div class="detail-main">
+    <span class="tag {{ item.kind }}">{{ '寻物' if item.kind == 'lost' else '招领' }}</span>
+    <span class="tag cat">{{ item.category }}</span>
+    <h2>{{ item.title }}</h2>
+    <p class="desc">{{ item.raw_text }}</p>
+
+    <h4>系统抽取的结构化字段</h4>
+    <table class="fields">
+      <tr><th>类别</th><td>{{ item.category or '—' }}</td><th>颜色</th><td>{{ item.color or '—' }}</td></tr>
+      <tr><th>品牌</th><td>{{ item.brand or '—' }}</td><th>地点</th><td>{{ item.place or '—' }}</td></tr>
+      <tr><th>时间</th><td>{{ item.happen_time or '—' }}</td><th>发布时间</th><td>{{ item.created_at }}</td></tr>
+    </table>
+
+    <h4>认领申请</h4>
+    <form class="form-inline" method="post" action="{{ url_for('claim', item_id=item.id) }}">
+      <input type="text" name="applicant" placeholder="你的姓名" maxlength="10">
+      <input type="text" name="feature" placeholder="只有失主知道的特征，如：贴纸在背面" required>
+      <button type="submit">提交认领</button>
+    </form>
+  </div>
+
+  <aside class="detail-side">
+    <h4>可能匹配的记录</h4>
+    {% for m in matches %}
+    <a class="mini" href="{{ url_for('detail', item_id=m.id) }}">
+      <strong>{{ (m.score * 100)|round|int }}%</strong>
+      <span>{{ m.title }}</span>
+      <em>{{ m.place or '地点未知' }} · {{ m.created_at|short_time }}</em>
+    </a>
+    {% else %}
+    <p class="empty">暂时没有匹配记录，有新信息会通知你。</p>
+    {% endfor %}
+  </aside>
+</div>
+{% endblock %}
